@@ -1,0 +1,6 @@
+{
+  "name": "CampusPulse",
+  "description": "Unified Gradebook, Campus ERP, Fee Portal, Online Exams, and Parent Community app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

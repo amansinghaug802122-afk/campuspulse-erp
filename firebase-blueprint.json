@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Google (Gmail) user profile and CampusPulse role preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the signed-in user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name from the user's Google account."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified Gmail / Google email address (PII restricted to owner)."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional Google profile photo URL."
+        },
+        "preferredRole": {
+          "type": "string",
+          "enum": ["ADMIN", "TEACHER", "STUDENT", "PARENT"],
+          "description": "Selected CampusPulse portal role."
+        },
+        "selectedChildId": {
+          "type": "string",
+          "description": "Selected linked student ID when viewing the Parent portal."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "preferredRole",
+        "selectedChildId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CampusAssignment": {
+      "title": "CampusAssignment",
+      "description": "Cloud-synced assignment record owned by the authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "courseId": {
+          "type": "string",
+          "description": "Course identifier."
+        },
+        "gradeLevel": {
+          "type": "string",
+          "description": "Target class or grade level."
+        },
+        "title": {
+          "type": "string",
+          "description": "Assignment title."
+        },
+        "description": {
+          "type": "string",
+          "description": "Assignment instructions."
+        },
+        "dueDate": {
+          "type": "string",
+          "description": "Formatted due date string."
+        },
+        "maxPoints": {
+          "type": "integer",
+          "description": "Maximum possible points (5..500)."
+        },
+        "attachmentName": {
+          "type": "string",
+          "description": "Optional attachment file name."
+        },
+        "sharedBy": {
+          "type": "string",
+          "description": "Role or instructor name who shared the assignment."
+        },
+        "sharedAt": {
+          "type": "string",
+          "description": "Human-readable share date."
+        },
+        "submissionCount": {
+          "type": "integer",
+          "description": "Total submissions logged for this assignment."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when assignment was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when assignment was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "courseId",
+        "gradeLevel",
+        "title",
+        "description",
+        "dueDate",
+        "maxPoints",
+        "sharedBy",
+        "sharedAt",
+        "submissionCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user Google Sign-In profile and CampusPulse role preferences, strictly isolated to owner."
+    },
+    "/users/{userId}/assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/CampusAssignment" },
+      "description": "Per-user cloud-synced assignment records nested under the owner's user document."
+    }
+  }
+}
